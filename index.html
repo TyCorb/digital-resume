@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Resume</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #1a1a1a;
+      color: #f1c40f;
+    }
+
+    #top-bar {
+      width: 100%;
+      padding: 10px 0;
+      display: flex;
+      justify-content: center; /* Center the button precisely */
+      background: #2b2b2b;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      border-bottom: 2px solid #444;
+    }
+
+    #ver-btn {
+      background: #f1c40f;
+      color: #000;
+      padding: 16px 32px; /* match Resume button padding */
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 24px; /* match Resume button font */
+    }
+
+    #container {
+      margin-top: 140px;
+      text-align: center;
+    }
+
+    #resume-btn {
+      background: #000;
+      color: #f1c40f;
+      padding: 16px 32px;
+      border: 2px solid #f1c40f;
+      font-size: 24px;
+      cursor: pointer;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    #splitflap {
+      display: none;
+      width: 90%;
+      margin: 0 auto;
+      background: #333;
+      padding: 20px;
+      border-radius: 8px;
+      border: 2px solid #555;
+      color: #f1c40f;
+      word-wrap: break-word;
+      font-family: monospace;
+      white-space: pre-wrap;
+      text-align: left;
+    }
+
+    .clean-mode body {
+      background: white !important;
+      color: black !important;
+    }
+
+    .clean-mode #splitflap {
+      background: #fff !important;
+      color: #000 !important;
+      border-color: #ddd !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="top-bar">
+    <button id="ver-btn">ver.NEAT</button>
+  </div>
+
+  <div id="container">
+    <button id="resume-btn">Resume</button>
+    <pre id="splitflap"></pre>
+  </div>
+
+  <script>
+    const resumeText = `Ty Corbett
+Muskegon, MI • Ty-Corbett@outlook.com • 616-432-0908
+LinkedIn: www.linkedin.com/in/thetycorbett
+
+Professional Summary
+Customer-focused SaaS Client Specialist with experience supporting clients, resolving technical issues, and guiding users through onboarding and product adoption. Background includes IT support, high-volume client communication, process documentation, and CRM-driven workflow management. Known for building strong relationships, anticipating customer needs, and collaborating with Sales, Support, and Product teams to ensure successful outcomes. Seeking to bring a customer-first, proactive mindset to a growing SaaS organization.
+
+Relevant Experience
+Client Services & Technical Support — Realm Technologies LLC (Remote)
+May 2023 – August 2025
+- Served as a primary client contact for onboarding, troubleshooting, and training support.
+- Delivered Tier 1 & Tier 2 assistance while simplifying complex technical issues for non-technical users.
+- Proactively identified recurring problems and provided product feedback to improve processes and customer experience.
+- Converted 30%+ of support clients into recurring service contracts through relationship-centered communication.
+- Maintained documentation, onboarding resources, and client guides to increase user confidence and self-sufficiency.
+
+Founding Sales Development Representative — ReachIT (Remote)
+December 2023 – Present
+- Act as a customer-facing resource during early onboarding stages, ensuring smooth handoff from Sales.
+- Communicate via phone, email, and video to understand client needs and route issues to relevant internal teams.
+- Maintain CRM hygiene in HubSpot/Salesforce and track customer progress across onboarding milestones.
+- Gather user insights and feedback to improve product messaging and documentation.
+- Collaborate with leadership and product teams to align user pain points with product enhancements.
+
+Retention Specialist (Customer & Technical Support) — Spectrum (Walker, MI)
+May 2017 – February 2020
+- Handled 125+ customer calls per day, resolving service issues and providing guided support.
+- Retained $37K+ in accounts by building trust, addressing concerns, and improving customer confidence.
+- Recognized in top 5% of team metrics for communication quality, service resolution, and customer satisfaction.
+
+Property Manager — Ortega Properties LLC (Kalamazoo, MI)
+Nov 2020 – Jul 2022
+- Managed tenant onboarding, renewals, and ongoing support for multiple properties.
+- Maintained organized documentation and communicated proactively to ensure smooth move-in processes.
+- Improved occupancy by 75% by developing strong tenant relationships and addressing concerns early.
+
+Sales Development Representative — ReliaQuest (Sandy, UT)
+Nov 2022 – Apr 2023
+- Collaborated cross-functionally with Sales, Operations, and Technical teams to ensure smooth communication with prospects.
+- Communicated value propositions clearly and handled technical questions by coordinating with SMEs.
+
+Education
+Bachelor of Science — Computer Science
+University of the People
+August 2025 – Present
+
+Skills
+Customer Success & Onboarding: Customer communication, user training, onboarding milestones, relationship building, customer lifecycle support, retention strategies
+Technical & SaaS: SaaS fundamentals, CRM systems (HubSpot, Salesforce), troubleshooting, documentation, IT literacy, Google Workspace, Windows, VoIP, networking basics
+Soft Skills: Organization, project coordination, proactive problem-solving, prioritization, written & verbal communication, cross-functional collaboration
+Tools: HubSpot, Salesforce, Google Workspace, Microsoft Office, Ticketing & support platforms`;
+
+    const splitflap = document.getElementById('splitflap');
+    const resumeBtn = document.getElementById('resume-btn');
+    const verBtn = document.getElementById('ver-btn');
+
+    let revealTimer = null;
+
+    resumeBtn.addEventListener('click', () => {
+      if (revealTimer) clearInterval(revealTimer);
+
+      splitflap.style.display = 'block';
+      splitflap.textContent = '';
+
+      let index = 0;
+      const interval = 10000 / resumeText.length;
+
+      revealTimer = setInterval(() => {
+        splitflap.textContent += resumeText[index];
+        index++;
+        if (index >= resumeText.length) {
+          clearInterval(revealTimer);
+          revealTimer = null;
+        }
+      }, interval);
+    });
+
+    verBtn.addEventListener('click', () => {
+      if (revealTimer) clearInterval(revealTimer);
+      revealTimer = null;
+
+      document.body.classList.toggle('clean-mode');
+      splitflap.style.display = 'block';
+      splitflap.textContent = resumeText;
+    });
+  </script>
+
+</body>
+</html>
